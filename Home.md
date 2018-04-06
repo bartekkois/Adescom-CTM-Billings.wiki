@@ -1,7 +1,7 @@
 ## What is Adescom CTM Billings
 Adescom CTM Billings is an ASP.NET Core Razor Pages web application intended for downloading billings through SOAP interface from [Adescom CTM IP PBX](http://www.adescom.pl).
 
-![Adescom CTM Billings home page](https://raw.githubusercontent.com/bartekkois/Adescom-CTM-Billings/blob/master/screenshot.jpg)
+![Adescom CTM Billings home page](https://github.com/bartekkois/Adescom-CTM-Billings/blob/master/screenshot.jpg?raw=true)
 
 ## System requirements:
 Adescom CTM Billings requires:
@@ -31,13 +31,14 @@ sudo apt-get install supervisor nginx
 
 
 ### Install Adescom CTM Billings binaries
-Download, unpack the latest version od Adescom CTM Billings form [https://github.com/bartekkois/Adescom-CTM-Billings/releases](https://github.com/bartekkois/Adescom-CTM-Billings/releases) and restore dependencies
+Download and unpack the latest version of Adescom CTM Billings form [https://github.com/bartekkois/Adescom-CTM-Billings/releases](https://github.com/bartekkois/Adescom-CTM-Billings/releases) and restore dependencies
 ```bash
 sudo mkdir -p /var/www_aspnetcore/AdescomCTMBillings
 cd /var/www_aspnetcore
 curl -sSL -o Adescom.CTM.Billings-1.0.0.zip https://github.com/bartekkois/Adescom-CTM-Billings/releases/download/1.0.0/Adescom.CTM.Billings-1.0.0.zip
 sudo unzip Adescom.CTM.Billings-1.0.0.zip  -d /var/www_aspnetcore/AdescomCTMBillings
 ```
+Download and unpack the latest version of wkhtmltopdf library form [https://wkhtmltopdf.org/downloads.html](https://wkhtmltopdf.org/downloads.html) to the /var/www_aspnetcore/AdescomCTMBillings directory.
 
 
 ### Configure web service connection
@@ -103,11 +104,11 @@ server {
                     proxy_set_header Connection keep-alive;
                     proxy_set_header Host $host;
                     proxy_cache_bypass $http_upgrade;
-                    **proxy_read_timeout 300s;**
+                    proxy_read_timeout 300s;
         }
 }
 ```
-Setting proxy_read_timeout to higher value than default is extreamly important for long running tasks like download billings for all clients. Not setting this properly can cause "Connection timeout" errors form nginx.
+Setting **proxy_read_timeout** to higher value than default is extreamly important for long running tasks like download billings for all the clients. Not setting this properly can cause "Connection timeout" errors form nginx.
 
 
 Restart nginx:
